@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 
-def build_filter(total: float, music_db: float = -16.0) -> str:
+def build_filter(total: float, music_db: float = -17.0) -> str:
     fade_out = max(0.0, total - 1.2)
     return (
         f"[1:a]aresample=48000[v];"
