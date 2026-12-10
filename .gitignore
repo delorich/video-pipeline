@@ -1,0 +1,16 @@
+# secrets and local config
+config.json
+.env*
+*.key
+*.token
+*.token.txt
+client_secret*
+# build output
+demo/out/
+out/
+__pycache__/
+*.pyc
+.venv/
+# videos: only the one example under demo/ is tracked
+*.mp4
+!demo/example.mp4
