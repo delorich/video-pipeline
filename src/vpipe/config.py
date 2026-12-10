@@ -8,7 +8,8 @@ from pathlib import Path
 DEFAULTS = {
     "mode": "demo",
     "video": {"width": 720, "height": 1280, "fps": 24, "crf": 28},
-    "tts": {"provider": "demo", "elevenlabs": {"api_key_env": "ELEVENLABS_API_KEY", "model_id": "MODEL_ID_PLACEHOLDER", "voices": {}}},
+    "tts": {"provider": "auto", "sapi": {"voice": "Microsoft Irina Desktop", "culture": "ru-RU", "rate_pct": 15},
+            "elevenlabs": {"api_key_env": "ELEVENLABS_API_KEY", "model_id": "MODEL_ID_PLACEHOLDER", "voices": {}}},
     "frames": {"backend": "procedural", "comfyui": {"url": "http://127.0.0.1:8188", "workflow": "workflows/background.json", "timeout_sec": 300}},
     "upload": {"dry_run": True, "privacy": "private", "category_id": "24", "token_env": "VP_YT_ACCESS_TOKEN", "ai_disclosure": True},
 }
@@ -33,7 +34,8 @@ def load_config(path: str | Path | None = None) -> dict:
     if cfg["mode"] not in ("demo", "prod"):
         raise ValueError("mode must be 'demo' or 'prod'")
     if cfg["mode"] == "demo":  # demo never touches paid services or the network
-        cfg["tts"]["provider"] = "demo"
+        if cfg["tts"]["provider"] == "elevenlabs":
+            cfg["tts"]["provider"] = "auto"  # auto never picks the paid service in demo mode
         cfg["frames"]["backend"] = "procedural"
         cfg["upload"]["dry_run"] = True
     return cfg

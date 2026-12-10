@@ -12,6 +12,7 @@ class SmokeTest(unittest.TestCase):
     def test_tiny_end_to_end(self):
         import json
         cfg = config.load_config()
+        cfg["tts"]["provider"] = "tone"  # deterministic and fast; SAPI has its own test
         cfg["video"].update(width=144, height=256, fps=8)
         tmp = Path(tempfile.mkdtemp())
         try:

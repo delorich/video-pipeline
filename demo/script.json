@@ -2,45 +2,138 @@
   "title": "Курьер-робот потерял посылку",
   "hook": "Робот-курьер потерял посылку",
   "language": "ru",
-  "tags": ["робот", "история", "юмор"],
+  "tags": [
+    "робот",
+    "история",
+    "юмор"
+  ],
   "speakers": {
-    "robot": { "name": "Зип", "pitch": 210 },
-    "dispatcher": { "name": "Диспетчер", "pitch": 120 }
+    "robot": {
+      "name": "Зип",
+      "pitch": 210
+    },
+    "dispatcher": {
+      "name": "Диспетчер",
+      "pitch": 120
+    }
   },
   "scenes": [
     {
-      "id": "night-street", "bg": "street",
+      "id": "night-street",
+      "bg": "street",
       "lines": [
-        { "speaker": "robot", "text": "Меня зовут Зип. Я курьер-робот, и за три года я не потерял ни одной посылки.", "emotion": "happy" },
-        { "speaker": "robot", "text": "Сегодня ночью я везу синюю коробку на улицу Фонарей, дом двенадцать.", "emotion": "calm", "show": ["box_held"] },
-        { "speaker": "dispatcher", "text": "Зип, это диспетчер. Клиент ждёт у двери. Как дела?", "emotion": "calm" },
-        { "speaker": "robot", "text": "Отлично! Я почти на месте... Подожди. Мой грузовой отсек пуст.", "emotion": "surprised", "show": ["hold_open"] }
+        {
+          "speaker": "robot",
+          "text": "Меня зовут Зип. Я курьер-робот, и за три года я не потерял ни одной посылки.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "robot",
+          "text": "Сегодня ночью я везу синюю коробку на улицу Фонарей, дом двенадцать.",
+          "emotion": "calm",
+          "show": [
+            "box_held"
+          ]
+        },
+        {
+          "speaker": "dispatcher",
+          "text": "Зип, это диспетчер. Клиент ждёт у двери. Как дела?",
+          "emotion": "calm"
+        },
+        {
+          "speaker": "robot",
+          "text": "Отлично! Я почти на месте... Подожди. Мой грузовой отсек пуст.",
+          "emotion": "surprised",
+          "show": [
+            "hold_open"
+          ]
+        }
       ]
     },
     {
-      "id": "rain", "bg": "rain",
+      "id": "rain",
+      "bg": "rain",
       "lines": [
-        { "speaker": "robot", "text": "Крышка не защёлкнулась. Где-то на повороте коробка выпала.", "emotion": "worried", "show": ["hold_open"] },
-        { "speaker": "dispatcher", "text": "Посылка с датчиком. Если ты рядом, она будет пищать.", "emotion": "calm" },
-        { "speaker": "robot", "text": "Включаю поиск. Пока ничего. Только дождь и один очень мокрый кот.", "emotion": "worried" },
-        { "speaker": "robot", "text": "Еду по своим следам назад. Двенадцать поворотов, три перекрёстка.", "emotion": "calm" }
+        {
+          "speaker": "dispatcher",
+          "text": "Зип, коробка выпала. В ней датчик: рядом она будет пищать.",
+          "emotion": "calm"
+        },
+        {
+          "speaker": "robot",
+          "text": "Включаю поиск. Пока ничего. Только дождь и один очень мокрый кот.",
+          "emotion": "worried",
+          "show": [
+            "hold_open"
+          ]
+        }
       ]
     },
     {
-      "id": "bakery", "bg": "alley",
+      "id": "bakery",
+      "bg": "alley",
       "lines": [
-        { "speaker": "robot", "text": "У пекарни слышу тихий писк. Коробка лежит под вывеской!", "emotion": "happy", "show": ["box_ground"] },
-        { "speaker": "robot", "text": "Но на ней сидит кот. Он решил, что это его новая кровать.", "emotion": "surprised", "show": ["box_ground", "cat"] },
-        { "speaker": "dispatcher", "text": "Зип, клиент спрашивает, где посылка.", "emotion": "calm" },
-        { "speaker": "robot", "text": "Скажи ему, что я веду переговоры. С котом.", "emotion": "worried", "show": ["box_ground", "cat"] }
+        {
+          "speaker": "robot",
+          "text": "У пекарни слышу тихий писк. Коробка лежит под вывеской!",
+          "emotion": "happy",
+          "show": [
+            "box_ground"
+          ]
+        },
+        {
+          "speaker": "robot",
+          "text": "Но на ней сидит кот. Он решил, что это его новая кровать.",
+          "emotion": "surprised",
+          "show": [
+            "box_ground",
+            "cat"
+          ]
+        },
+        {
+          "speaker": "dispatcher",
+          "text": "Зип, клиент спрашивает, где посылка.",
+          "emotion": "calm"
+        },
+        {
+          "speaker": "robot",
+          "text": "Скажи ему, что я веду переговоры. С котом.",
+          "emotion": "worried",
+          "show": [
+            "box_ground",
+            "cat"
+          ]
+        }
       ]
     },
     {
-      "id": "door", "bg": "door",
+      "id": "door",
+      "bg": "door",
       "lines": [
-        { "speaker": "robot", "text": "Мы договорились. Кот получил кусочек сосиски из моего пайка, а я получил коробку.", "emotion": "happy", "show": ["box_held"] },
-        { "speaker": "robot", "text": "Доставка с опозданием в семь минут. Зато теперь я проверяю защёлку каждые десять метров.", "emotion": "calm", "show": ["delivered"] },
-        { "speaker": "robot", "text": "Если вам привезут посылку с кошачьей шерстью, это не брак. Это стиль.", "emotion": "happy", "show": ["delivered"] }
+        {
+          "speaker": "robot",
+          "text": "Договорились: кот получил сосиску из моего пайка, а я получил коробку.",
+          "emotion": "happy",
+          "show": [
+            "box_held"
+          ]
+        },
+        {
+          "speaker": "robot",
+          "text": "Опоздал на семь минут. Зато теперь проверяю защёлку каждые десять метров.",
+          "emotion": "calm",
+          "show": [
+            "delivered"
+          ]
+        },
+        {
+          "speaker": "robot",
+          "text": "Если вам привезут посылку с кошачьей шерстью, это не брак. Это стиль.",
+          "emotion": "happy",
+          "show": [
+            "delivered"
+          ]
+        }
       ]
     }
   ]

@@ -1,6 +1,8 @@
 # Автоконвейер коротких вертикальных роликов
 
-Конвейер превращает `script.json` в готовый вертикальный ролик 9:16: озвучка, кадры, сборка с субтитрами и музыкой, обложка и загрузка. Здесь лежит публичная обезличенная версия рабочего проекта: те же стадии и та же логика таймингов, но **демо запускается без ключей, без видеокарты и без интернета**. Сюжет вымышленный («Курьер-робот потерял посылку»).
+Конвейер превращает `script.json` в готовый вертикальный ролик 9:16: озвучка, кадры, сборка с субтитрами и музыкой, обложка и загрузка. Код этой витрины переписан с нуля как публичная реализация той же архитектуры, что и у продакшен-конвейера (24 файла, около 15 000 строк). Это не сам продакшен-код: в репозиторий не попали ни его модули, ни ключи, ни сценарии и картинки реального канала. **Демо запускается без ключей, без видеокарты и без интернета.** Сюжет вымышленный («Курьер-робот потерял посылку»).
+
+> **Про голос.** В демо-ролике голос — встроенный синтезатор Windows (System.Speech, «Microsoft Irina Desktop», ru-RU), у диспетчера и робота разная высота. На системе без него остаётся тональная заглушка. В продакшене озвучка — ElevenLabs.
 
 ## Что внутри
 
@@ -18,7 +20,7 @@ flowchart LR
 | Стадия | Модуль | DEMO (по умолчанию) | В проде |
 |---|---|---|---|
 | 1 script | `src/vpipe/script.py` | проверка JSON, нумерация реплик | то же |
-| 2 tts | `tts.py`, `audio.py` | заглушка: тон на каждый слог, длина считается по слогам | ElevenLabs с таймкодами по символам (`ElevenLabsTTS`) |
+| 2 tts | `tts.py`, `audio.py` | встроенный синтезатор Windows через PowerShell (`SapiTTS`), на других ОС тональная заглушка (`DemoTTS`) | ElevenLabs с таймкодами по символам (`ElevenLabsTTS`) |
 | тайминги | `timing.py`, `timeline.py` | чистые функции: слова, субтитры, план кадров | то же, но слова берутся из выравнивания сервиса |
 | 3 frames | `frames.py`, `draw.py` | процедурный фон и робот на Pillow | фоны от локального ComfyUI/Flux (`backgrounds_comfyui`), герой на Skia |
 | 4 assemble | `assemble.py` | кадры идут в ffmpeg по трубе, `amix` + `alimiter` | то же, музыка подбирается под ролик |
@@ -27,7 +29,7 @@ flowchart LR
 
 ## Запуск за минуту
 
-Нужны Python 3.10+, ffmpeg в PATH и `pip install -r requirements.txt` (Pillow, numpy).
+Нужны Windows (для живого голоса; на других ОС демо соберётся с тональной заглушкой), Python 3.10+, ffmpeg в PATH и `pip install -r requirements.txt` (Pillow, numpy).
 
 ```
 py -X utf8 run.py demo/script.json
@@ -54,21 +56,21 @@ py -X utf8 -m unittest discover -s tests -v
 
 - Оригинал: 24 модуля Python и около 15 000 строк (15 054 строки в 24 файлах `.py` папки движка, считал построчно; среди файлов есть резервные копии модулей).
 - Оригинал: новый кадр каждые 2–3 секунды.
-- Эта публичная версия: 13 файлов и 1 224 строки в `src/vpipe`, 34 теста (5 файлов в `tests/`, строки считал построчно).
-- Демо-ролик: 15 реплик, 4 сцены, 31 кадр по 2–3 с, длительность и размер печатает `run.py` и проверяет `ffprobe`.
+- Эта публичная версия: 13 файлов и 1 347 строк в `src/vpipe`, 41 тест (строки считал построчно по файлам, тесты по `unittest`).
+- Демо-ролик: 13 реплик, 4 сцены, 30 кадров по 1,8–3 с, 73,3 с, 4,5 МБ (длительность и размер печатает `run.py`, проверено `ffprobe`).
 
 Других цифр здесь нет: рабочая статистика канала не публикуется.
 
 ## Устройство
 
 - **Тайминги** (`timing.py`) не знают про файлы и сеть: длина реплики по слогам и паузам, слова по долям длины, разбиение на субтитры не длиннее двух строк по 22 знака, план кадров по 2–3 с (окна кадров точно покрывают весь ролик, соседние камеры различаются), экспорт SRT.
-- **Единая шкала времени.** Провайдер озвучки отдаёт только клипы. Всё остальное (сдвиги, субтитры, смены кадров) считается из их длительностей, поэтому замена заглушки на настоящий голос не трогает остальной код.
+- **Единая шкала времени.** Провайдер озвучки отдаёт только клипы. Всё остальное (сдвиги, субтитры, смены кадров) считается из реальной длины wav (тишина по краям обрезается), поэтому замена синтезатора на ElevenLabs не трогает остальной код. Порядок выбора голоса: ElevenLabs (режим `prod` и ключ) → Windows → тональная заглушка; в режиме `demo` платный сервис не вызывается никогда.
 - **Звук.** Голос и музыка сводятся `amix` с `normalize=0` и `alimiter`; автонормализаторы и сайдчейн не используются (тест следит за этим).
 - **Камера.** Фон рисуется на 30% больше кадра, «операторские» наезды и панорамы режут из него окно.
 
 ## English
 
-A pipeline that turns `script.json` into a finished 9:16 short: voice-over, frames, assembly with burned-in subtitles and music, a thumbnail and a YouTube upload. This is an anonymised public version of a production project. The demo runs with **no API keys, no GPU and no network**: the voice is a syllable-tone placeholder, frames are drawn procedurally with Pillow, and the upload is a dry run that prints the request.
+A pipeline that turns `script.json` into a finished 9:16 short: voice-over, frames, assembly with burned-in subtitles and music, a thumbnail and a YouTube upload. The code here is a from-scratch public implementation of the same architecture as the production pipeline (24 files, about 15,000 lines); it is not the production code itself. The demo runs with **no API keys, no GPU and no network**: the voice is the built-in Windows synthesizer (System.Speech, Microsoft Irina Desktop; a tone placeholder on other systems), frames are drawn procedurally with Pillow, and the upload is a dry run that prints the request. In production the voice is ElevenLabs.
 
 ```
 pip install -r requirements.txt     # Pillow, numpy; ffmpeg must be on PATH
@@ -76,6 +78,6 @@ py -X utf8 run.py demo/script.json  # writes demo/out/demo.mp4, thumbnail.png, s
 py -X utf8 -m unittest discover -s tests
 ```
 
-In production the placeholders are replaced by ElevenLabs (speech with character-level alignment), a local ComfyUI/Flux server (backgrounds) and the YouTube Data API v3 (resumable upload). Those adapters follow the vendors' docs but were not run here for lack of keys and a server. Original project: 24 Python modules, about 15,000 lines (15,054 counted), a new shot every 2-3 seconds. This repo: 1,224 lines in `src/vpipe`, 34 tests.
+In production the demo stand-ins are replaced by ElevenLabs (speech with character-level alignment), a local ComfyUI/Flux server (backgrounds) and the YouTube Data API v3 (resumable upload). Those adapters follow the vendors' docs but were not run here for lack of keys and a server. Original project: 24 Python modules, about 15,000 lines (15,054 counted), a new shot every 2-3 seconds. This repo: 1,347 lines in `src/vpipe`, 41 tests.
 
 MIT license.

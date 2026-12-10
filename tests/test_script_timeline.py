@@ -20,8 +20,8 @@ def mini(**over):
 class ScriptTests(unittest.TestCase):
     def test_demo_script_loads(self):
         s = load_script(DEMO)
-        self.assertEqual(len(s.lines), 15)
-        self.assertEqual([ln.index for ln in s.lines], list(range(15)))
+        self.assertEqual(len(s.lines), 13)
+        self.assertEqual([ln.index for ln in s.lines], list(range(13)))
 
     def test_errors(self):
         for bad in ({"scenes": []}, mini(speakers={})):

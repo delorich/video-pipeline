@@ -64,6 +64,21 @@ def mix_clips(clips: list, starts: list, total: float, sr: int = SR) -> np.ndarr
     return out
 
 
+def trim_silence(data: np.ndarray, sr: int = SR, thr: float = 0.01, keep: float = 0.04) -> np.ndarray:
+    """Cut leading/trailing near-silence (keeps `keep` seconds) so clip length equals the audible speech."""
+    idx = np.flatnonzero(np.abs(data) > thr)
+    if len(idx) == 0:
+        return data
+    k = int(keep * sr)
+    return data[max(0, idx[0] - k): idx[-1] + k + 1]
+
+
+def normalize_peak(data: np.ndarray, peak: float = 0.85) -> np.ndarray:
+    """Scale so the loudest sample hits `peak` (silence is left alone). SAPI renders quietly."""
+    m = float(np.abs(data).max()) if len(data) else 0.0
+    return data if m < 1e-6 else data * (peak / m)
+
+
 def write_wav(path, data: np.ndarray, sr: int = SR) -> None:
     pcm = (np.clip(data, -1, 1) * 32767).astype("<i2")
     with wave.open(str(path), "wb") as w:
