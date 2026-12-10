@@ -4,7 +4,7 @@ config.json
 *.key
 *.token
 *.token.txt
-client_secret*
+*secret*
 # build output
 demo/out/
 out/
